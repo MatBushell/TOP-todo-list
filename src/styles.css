@@ -353,3 +353,10 @@ input[type="checkbox"] {
     color: white;
     outline: 1px white;
 }
+
+.strikethrough {
+  text-decoration: line-through;
+  /* Optional customization: */
+  text-decoration-color: rgb(255, 255, 255);
+  text-decoration-thickness: 1.5px;
+}

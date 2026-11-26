@@ -32,6 +32,11 @@ Project.prototype.getTaskList = function () {
     return this.taskList;
 }
 
+Project.prototype.retStarredTasks = function () {
+    const starred = this.taskList.filter((task) => task.starred === true || task.starred === "on" );
+    return starred;
+}
+
 Project.prototype.rename = function (newTitle) {
     this.title = newTitle;
 }

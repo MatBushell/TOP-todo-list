@@ -1,6 +1,6 @@
 // dom.js
 
-import { getProjectsCount, createProject, deleteProject, promptForTitle, completedTasks, projects, starredArr } from "./state.js";
+import { getProjectsCount, createProject, deleteProject, promptForTitle, completedTasks, projects, getStarredTasks, starredTasks } from "./state.js";
 import { Project, Task } from "./model.js";
 
 // SELECTORS
@@ -197,6 +197,8 @@ function handleTabClick(e) {
         clearActiveTabs();
         e.target.classList.add("isActive");
         createStarCard();
+        paintTasksList();
+        // getStarredTasks();
     } else {
         clearActiveTabs();
         e.target.classList.add("isActive");
@@ -230,8 +232,15 @@ function addDetails(e) {
 }
 
 function paintTasksList(currProject) {// creates dom elements for current projects taskList items ("tasks").
+    let tasks;
 
-    const tasks = currProject.getTaskList();
+    const id = getActiveTabId();
+    if (id === "star") {
+        tasks = starredTasks;
+    } else {
+        tasks = currProject.getTaskList();
+    }
+    // const tasks = currProject.getTaskList();
     const cardTasks = document.querySelector(".cardTasks");
     cardTasks.textContent = "";
 
@@ -267,6 +276,7 @@ function paintTasksList(currProject) {// creates dom elements for current projec
 
         if (tasks[curTask].completed === true) {
             circleButton.classList.toggle("is-filled");
+            taskTitle.classList.add("strikethrough");
             taskContainer.classList.add("completed");
         }
 
@@ -286,11 +296,6 @@ function paintTasksList(currProject) {// creates dom elements for current projec
     }
 
 }
-
-// function sortCompleted() {
-//     const taskContainer = document.querySelectorAll(".taskContainer");
-//     const completedTasks = taskContainer.querySelectorAll(".completed");
-// }
 
 function completeTask(e) {
     const circleButton = e.target.closest(".circleButton");
@@ -372,11 +377,6 @@ function handleTaskSave(e) {
     addTaskForm.reset();
     addTaskDialog.close();
     paintTasksList(currProject);
-
-}
-
-function scanForCompletedTasks(e) {
-    const circleButton = e.closest(".circleButton");
 
 }
 

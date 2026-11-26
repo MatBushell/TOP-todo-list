@@ -3,7 +3,18 @@ import { Project, Subtask } from "./model.js";
 
 let projects = [];
 const completedTasks = [];
-const starredArr = ["No tasks yet..."];
+const starredTasks = [];
+
+function getStarredTasks() {
+    // let tasks;
+    for (let proj = 0; proj < projects.length; proj++) {
+        const tasks = projects[proj].retStarredTasks();
+        starredTasks.push(...tasks);
+    }
+    console.log(starredTasks);
+    // console.log(projects);
+    // projects.filter((proj) => )
+}
 
 function getProjectsCount() {
     return projects.length;
@@ -24,6 +35,6 @@ function promptForTitle() {
     return prompt("Title: ");
 }
 
-export { getProjectsCount, createProject, deleteProject, promptForTitle, projects, starredArr, completedTasks };
+export { getProjectsCount, createProject, deleteProject, promptForTitle, getStarredTasks, projects, starredTasks, completedTasks };
 
 
