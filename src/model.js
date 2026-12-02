@@ -1,17 +1,33 @@
 // model.js
 
-function Project(title) {
+function Project(title, taskList = []) {
     if (!new.target) {
         throw Error("You must use the 'new' operator to call the constructor.");
     }
-        if (!title || title.trim() === "") {
+    if (!title || title.trim() === "") {
         throw new Error("You must include a title");
     }
-    this.id = crypto.randomUUID();
-    this.title = title.trim();
-    this.taskList = [];
+
+    if (title.trim() === "star") {
+        this.id = "star";
+        this.title = title.trim();
+        this.taskList = taskList;
+    } else {
+        this.id = crypto.randomUUID();
+        this.title = title.trim();
+        this.taskList = [];
+    }
 }
 // #region PROJECT METHODS
+
+Project.prototype.clearTasksList = function () {
+    this.taskList = [];
+}
+
+Project.prototype.updateTaskList = function (taskList) {
+    this.taskList = taskList;
+}
+
 Project.prototype.pushTask = function (task) {
     this.taskList.push(task);
 }
@@ -33,7 +49,7 @@ Project.prototype.getTaskList = function () {
 }
 
 Project.prototype.retStarredTasks = function () {
-    const starred = this.taskList.filter((task) => task.starred === true || task.starred === "on" );
+    const starred = this.taskList.filter((task) => task.starred === true || task.starred === "on");
     return starred;
 }
 

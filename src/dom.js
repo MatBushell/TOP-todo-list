@@ -1,6 +1,6 @@
 // dom.js
 
-import { getProjectsCount, createProject, deleteProject, promptForTitle, completedTasks, projects, getStarredTasks, starredTasks } from "./state.js";
+import { getProjectsCount, createProject, deleteProject, promptForTitle, completedTasks, projects, getStarredTasks } from "./state.js";
 import { Project, Task } from "./model.js";
 
 // SELECTORS
@@ -96,24 +96,6 @@ function addStarTab() {
     parent.insertAdjacentElement("afterbegin", starTab);
 }
 
-function createStarCard() {
-    clearContentElement();
-    const starCard = document.createElement("div");
-    content.append(starCard);
-    starCard.classList.add("starred", "projectCard"); // Styling
-    const starCardHeader = document.createElement("div");
-    starCardHeader.classList.add("cardHeader");
-    starCard.append(starCardHeader);
-    const starCardTitle = document.createElement("div");
-    starCardTitle.textContent = "Starred";
-    const sortBy = document.createElement("div");
-    sortBy.classList.add("material-symbols-outlined", "sortBy");
-    sortBy.textContent = "mobiledata_arrows";
-
-    starCardHeader.append(starCardTitle, sortBy);
-
-}
-
 function createProjectCard(tabId) {
     // Create and append card elements + styling
     const id = tabId;
@@ -183,22 +165,22 @@ function clearActiveTabs() {
 }
 
 function handleTabClick(e) {
-    // const navItems = document.querySelectorAll(".nav li");
-    // const currProject = getCurrentProject();
-
-    // navItems.forEach(item => {
-    //     item.classList.remove("isActive");
-    // });
 
     if (e.target.id === "create-project") {
         addProjectDialog.showModal();
-
     } else if (e.target.dataset.id === "star") {
+
+        console.log(projects);
         clearActiveTabs();
         e.target.classList.add("isActive");
-        createStarCard();
-        paintTasksList();
-        // getStarredTasks();
+        const tabId = e.target.dataset.id;
+        createProjectCard(tabId);
+        const currProject = getCurrentProject();
+        currProject.clearTasksList();
+        const starredTasks = getStarredTasks();
+        currProject.updateTaskList(starredTasks);
+        paintTasksList(currProject);
+
     } else {
         clearActiveTabs();
         e.target.classList.add("isActive");
@@ -207,7 +189,6 @@ function handleTabClick(e) {
         createProjectCard(tabId);
         const currProject = getCurrentProject();
         paintTasksList(currProject);
-
     }
 
 }
@@ -232,15 +213,8 @@ function addDetails(e) {
 }
 
 function paintTasksList(currProject) {// creates dom elements for current projects taskList items ("tasks").
-    let tasks;
 
-    const id = getActiveTabId();
-    if (id === "star") {
-        tasks = starredTasks;
-    } else {
-        tasks = currProject.getTaskList();
-    }
-    // const tasks = currProject.getTaskList();
+    const tasks = currProject.getTaskList();
     const cardTasks = document.querySelector(".cardTasks");
     cardTasks.textContent = "";
 
@@ -285,7 +259,7 @@ function paintTasksList(currProject) {// creates dom elements for current projec
         containerMiddle.append(taskTitle);
         containerRight.append(star);
         taskContainer.append(containerLeft, containerMiddle, containerRight);
-        
+
         // sort completed and incompleted
         if (taskContainer.classList.contains("completed")) {
             cardTasks.append(taskContainer); // add to the end
@@ -322,22 +296,25 @@ function editTask(e) {
 
 }
 
-function starTask(e) {
+function toggleStarTask(e) {
     const star = e.target.closest(".existingStarButton");
     const curTask = e.target.closest(".taskContainer");
     const id = curTask?.getAttribute("data-id");
     const currProject = getCurrentProject();
     const tasks = currProject.getTaskList();
     const foundTask = tasks.find(task => task.id === id);
+    const starredTasks = getStarredTasks();
 
-    // console.log(`The current project id is: ${currProject.id} and it's title is ${foundTask.title}`);
-    // console.log(tasks[0]);
 
     if (!star) return;
-    // console.log(`You clicked the star! with data-id: ${id}`);
+
     foundTask.toggleStarred();
     star.classList.toggle("is-filled");
-    // console.log(tasks[0]);
+    // update star tab card
+    // currProject.clearTasksList();
+    // currProject.updateTaskList(starredTasks);
+    paintTasksList(currProject);
+    console.log(projects);
 }
 
 function getActiveTabId() {
@@ -424,7 +401,7 @@ function init() {
     // Existing task listeners
     content.addEventListener("click", editTask);
     content.addEventListener("click", completeTask);
-    content.addEventListener("click", starTask);
+    content.addEventListener("click", toggleStarTask);
 
     // Project Listeners
     addProjectForm.addEventListener("submit", (e) => {
@@ -459,14 +436,15 @@ function init() {
         paintTasksList(getCurrentProject());
     });
     // Creates Default tabs and card (except +New - hard coded.)
+    createProject("star");
     addStarTab();
     createProject("My Tasks"); //Object in projects array
     createProjectCard(); // Default card in dom - sources projects array
     addTab(); // My tasks tab
     // updateTabs();
     // get myTasksId
-    const myTasks = getCurrentProject();
-    myTasksId = myTasks.id;
+    // const myTasks = getCurrentProject();
+    // myTasksId = myTasks.id;
     console.log(projects);
 }
 

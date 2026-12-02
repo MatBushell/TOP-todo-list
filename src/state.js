@@ -3,17 +3,22 @@ import { Project, Subtask } from "./model.js";
 
 let projects = [];
 const completedTasks = [];
-const starredTasks = [];
+
 
 function getStarredTasks() {
-    // let tasks;
+    const starredTasks = [];
+
     for (let proj = 0; proj < projects.length; proj++) {
         const tasks = projects[proj].retStarredTasks();
         starredTasks.push(...tasks);
     }
-    console.log(starredTasks);
-    // console.log(projects);
-    // projects.filter((proj) => )
+
+    return starredTasks;
+
+}
+
+function clearStarredTasks() {
+    starredTasks = [];
 }
 
 function getProjectsCount() {
@@ -35,6 +40,6 @@ function promptForTitle() {
     return prompt("Title: ");
 }
 
-export { getProjectsCount, createProject, deleteProject, promptForTitle, getStarredTasks, projects, starredTasks, completedTasks };
+export { getProjectsCount, createProject, deleteProject, promptForTitle, getStarredTasks, clearStarredTasks, projects, completedTasks };
 
 
