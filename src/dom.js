@@ -40,7 +40,6 @@ function positionPopover() {
 
 function editProject(e) {
     const currProject = getCurrentProject();
-    console.log(myTasksId);
     if (currProject.id === myTasksId || currProject.id === "star") {
         deleteList.disabled = true;
     } else {
@@ -201,7 +200,7 @@ function addDetails(e) {
     if (!detailsButton) return;
     const ref = document.querySelector(".taskTitleTextbox");
     const detailsTextInput = document.createElement("textarea");
-    detailsTextInput.classList.add("details");
+    detailsTextInput.classList.add("detailsInput");
     detailsTextInput.name = "details";
     detailsTextInput.rows = 5;
     detailsTextInput.cols = 40;
@@ -215,6 +214,7 @@ function paintTasksList(currProject) {// creates dom elements for current projec
 
     const tasks = currProject.getTaskList();
     const cardTasks = document.querySelector(".cardTasks");
+    console.log("cardTasks", cardTasks, cardTasks.isConnected, document.querySelectorAll(".cardTasks").length);
     cardTasks.textContent = "";
 
     for (let curTask = 0; curTask < tasks.length; curTask++) {
@@ -237,7 +237,11 @@ function paintTasksList(currProject) {// creates dom elements for current projec
 
         const taskTitle = document.createElement("button");
         taskTitle.classList.add("taskTitle");
-        taskTitle.textContent = tasks[curTask].title;
+        taskTitle.textContent = `zz ${tasks[curTask].title}`;
+
+        const taskDetails = document.createElement("div");
+        taskDetails.classList.add("details");
+        taskDetails.textContent = tasks[curTask].details
 
         const star = document.createElement("button");
         star.textContent = "star";
@@ -255,7 +259,8 @@ function paintTasksList(currProject) {// creates dom elements for current projec
 
 
         containerLeft.append(circleButton);
-        containerMiddle.append(taskTitle);
+        containerMiddle.append(taskTitle, taskDetails);
+        
         containerRight.append(star);
         taskContainer.append(containerLeft, containerMiddle, containerRight);
 
@@ -345,20 +350,25 @@ function handlePlusClick() {
 
 function handleTaskSave(e) {
     e.preventDefault();
-    const currProject = getCurrentProject();
+    // const currProject = getCurrentProject();
+    // console.log(currProject);
     const formData = new FormData(addTaskForm);
     const formObject = Object.fromEntries(formData.entries());
     const { id, taskTitle: title, details, dueDate, starred } = formObject;
     const newTask = new Task(title, details, dueDate, starred);
+    const currProject = getCurrentProject();
+
     console.log(title);
     // console.log(starred);
     currProject.pushTask(newTask);
     console.log(projects);
+    const freshList = currProject.getTaskList();
 
 
     addTaskForm.reset();
     addTaskDialog.close();
     paintTasksList(currProject);
+    console.log(freshList);
 
 }
 
@@ -368,7 +378,7 @@ function init() {
     plusButton.addEventListener("click", handlePlusClick);
     addTaskForm.addEventListener("submit", handleTaskSave);
     addTaskDialog.addEventListener("close", () => {
-        const detailsEl = document.querySelector(".details");
+        const detailsEl = document.querySelector(".detailsInput");
         if (detailsEl) {
             detailsEl.remove();
         }
@@ -376,7 +386,7 @@ function init() {
         newStarButton.classList.remove("is-filled");
     });
     detailsButton.addEventListener("click", (e) => {
-        const detailsEl = document.querySelector(".details");
+        const detailsEl = document.querySelector(".detailsInput");
         if (!detailsEl) {
             addDetails(e);
         } else {
@@ -433,6 +443,8 @@ function init() {
         deleteProject(id);
         clearActiveTabs();
         tabToLeft.classList.add("isActive");
+        // addTab();
+        // updateTabs();
         createProjectCard();
         editProjectDialog.close();
         console.log(projects);
@@ -444,8 +456,7 @@ function init() {
     createProject("My Tasks"); //Object in projects array
     createProjectCard(); // Default card in dom - sources projects array
     addTab(); // My tasks tab
-
-    // create / get myTasksId
+    // get myTasksId
     const myTasks = getCurrentProject();
     myTasksId = myTasks.id;
     console.log(projects);
