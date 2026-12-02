@@ -167,7 +167,6 @@ function handleTabClick(e) {
         addProjectDialog.showModal();
     } else if (e.target.dataset.id === "star") {
 
-        console.log(projects);
         clearActiveTabs();
         e.target.classList.add("isActive");
         const tabId = e.target.dataset.id;
