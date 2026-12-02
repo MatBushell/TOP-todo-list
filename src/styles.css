@@ -17,7 +17,7 @@ button {
     display: flex;
     margin: auto;
     flex-direction: column;
-    max-width: 750px;
+    max-width: 100%;
     min-height: 100dvh;
     background-color: rgb(48, 45, 39);
 }
@@ -25,6 +25,8 @@ button {
 .navContainer {
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    width: 100%;
     border-bottom: 1px solid rgb(104, 97, 85);
     color: white;
     background-color: transparent;
@@ -34,6 +36,11 @@ button {
 
 .nav {
     display: flex;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    margin: 0;
+
 }
 
 .star {
@@ -60,6 +67,11 @@ li {
 
 li:hover {
     background-color: rgb(63, 59, 51);
+}
+
+.nav li {
+    flex: 0 0 auto;   
+    padding: 0 12px 5px 12px;
 }
 
 
@@ -355,10 +367,10 @@ input[type="checkbox"] {
 }
 
 .strikethrough {
-  text-decoration: line-through;
-  /* Optional customization: */
-  text-decoration-color: rgb(255, 255, 255);
-  text-decoration-thickness: 1.5px;
+    text-decoration: line-through;
+    /* Optional customization: */
+    text-decoration-color: rgb(255, 255, 255);
+    text-decoration-thickness: 1.5px;
 }
 
 .hide-completely {
