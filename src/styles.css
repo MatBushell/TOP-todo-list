@@ -360,3 +360,7 @@ input[type="checkbox"] {
   text-decoration-color: rgb(255, 255, 255);
   text-decoration-thickness: 1.5px;
 }
+
+.hide-completely {
+    display: none;
+}

@@ -164,9 +164,10 @@ function clearActiveTabs() {
 function handleTabClick(e) {
 
     if (e.target.id === "create-project") {
+        plusButton.classList.remove("hide-completely")
         addProjectDialog.showModal();
     } else if (e.target.dataset.id === "star") {
-
+        plusButton.classList.add("hide-completely"); // hide plus button
         clearActiveTabs();
         e.target.classList.add("isActive");
         const tabId = e.target.dataset.id;
@@ -178,6 +179,7 @@ function handleTabClick(e) {
         paintTasksList(currProject);
 
     } else {
+        plusButton.classList.remove("hide-completely")
         clearActiveTabs();
         e.target.classList.add("isActive");
         const tabId = e.target.dataset.id;
