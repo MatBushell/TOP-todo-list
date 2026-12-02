@@ -91,6 +91,7 @@ function addStarTab() {
     const starTab = document.createElement("li");
     starTab.textContent = "star";
     starTab.dataset.id = "star";
+    starTab.id = "star";
     starTab.classList.add("star", "material-symbols-outlined");
     const parent = document.querySelector(".nav");
     parent.insertAdjacentElement("afterbegin", starTab);
@@ -303,16 +304,23 @@ function toggleStarTask(e) {
     const currProject = getCurrentProject();
     const tasks = currProject.getTaskList();
     const foundTask = tasks.find(task => task.id === id);
-    const starredTasks = getStarredTasks();
+    const tabId = getActiveTabId();
 
 
     if (!star) return;
 
     foundTask.toggleStarred();
     star.classList.toggle("is-filled");
-    // update star tab card
-    // currProject.clearTasksList();
-    // currProject.updateTaskList(starredTasks);
+
+    // Handle starring and un-starring while on starred tab
+    if (currProject.id === "star") {
+        createProjectCard(tabId);
+        const currProject = getCurrentProject();
+        currProject.clearTasksList();
+        const starredTasks = getStarredTasks();
+        currProject.updateTaskList(starredTasks);
+    }
+
     paintTasksList(currProject);
     console.log(projects);
 }
