@@ -442,7 +442,7 @@ function init() {
     createProject("My Tasks"); //Object in projects array
     createProjectCard(); // Default card in dom - sources projects array
     addTab(); // My tasks tab
-    // updateTabs();
+
     // create / get myTasksId
     const myTasks = getCurrentProject();
     myTasksId = myTasks.id;
