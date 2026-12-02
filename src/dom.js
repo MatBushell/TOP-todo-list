@@ -306,13 +306,12 @@ function toggleStarTask(e) {
     const foundTask = tasks.find(task => task.id === id);
     const tabId = getActiveTabId();
 
-
     if (!star) return;
 
     foundTask.toggleStarred();
     star.classList.toggle("is-filled");
 
-    // Handle starring and un-starring while on starred tab
+    // Update star tab project card
     if (currProject.id === "star") {
         createProjectCard(tabId);
         const currProject = getCurrentProject();
