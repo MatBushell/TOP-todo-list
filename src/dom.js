@@ -1,13 +1,10 @@
 // dom.js
 
-import { getProjectsCount, createProject, deleteProject, promptForTitle, completedTasks, projects, getStarredTasks } from "./state.js";
-import { Project, Task } from "./model.js";
+import { createProject, deleteProject, projects, getStarredTasks } from "./state.js";
+import { Task } from "./model.js";
 
 // SELECTORS
-const projectCount = document.querySelector(".projectCount");
-const appContainer = document.querySelector(".appContainer");
 const content = document.querySelector(".content");
-const stared = document.querySelector(".starred");
 const nav = document.querySelector(".nav");
 // Create new task selectors
 const plusButton = document.querySelector(".addTaskButton");
@@ -22,7 +19,6 @@ const addProjectDialog = document.getElementById("addProjectDialog");
 const addProjectForm = document.getElementById("addProjectForm");
 // const saveNewProject = document.querySelector("saveNewProject")
 const cancelNewProject = document.querySelector(".cancelNewProject");
-const addProjectTextInput = document.getElementById("newProjectTitle");
 // Edit list / project selectors
 const editProjectDialog = document.getElementById("editProjectDialog");
 const renameProjectDialog = document.getElementById("renameProjectDialog");
