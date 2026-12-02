@@ -120,14 +120,14 @@ function createProjectCard(tabId) {
     cardWidgets.classList.add("cardWidgets");
 
     // Widgets
-    const sortBy = document.createElement("div");
-    sortBy.classList.add("material-symbols-outlined", "sortBy");
-    sortBy.textContent = "mobiledata_arrows";
+    // const sortBy = document.createElement("div");
+    // sortBy.classList.add("material-symbols-outlined", "sortBy");
+    // sortBy.textContent = "mobiledata_arrows";
     const actions = document.createElement("div");
     actions.classList.add("material-symbols-outlined", "actions");
     actions.textContent = "more_vert";
 
-    cardWidgets.append(sortBy, actions);
+    cardWidgets.append(actions);
     cardHeader.append(cardTitle, cardWidgets);
 
     if (id) {
