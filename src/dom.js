@@ -40,7 +40,8 @@ function positionPopover() {
 
 function editProject(e) {
     const currProject = getCurrentProject();
-    if (currProject.id === myTasksId) {
+    console.log(myTasksId);
+    if (currProject.id === myTasksId || currProject.id === "star") {
         deleteList.disabled = true;
     } else {
         deleteList.disabled = false;
@@ -430,8 +431,6 @@ function init() {
         deleteProject(id);
         clearActiveTabs();
         tabToLeft.classList.add("isActive");
-        // addTab();
-        // updateTabs();
         createProjectCard();
         editProjectDialog.close();
         console.log(projects);
@@ -444,9 +443,9 @@ function init() {
     createProjectCard(); // Default card in dom - sources projects array
     addTab(); // My tasks tab
     // updateTabs();
-    // get myTasksId
-    // const myTasks = getCurrentProject();
-    // myTasksId = myTasks.id;
+    // create / get myTasksId
+    const myTasks = getCurrentProject();
+    myTasksId = myTasks.id;
     console.log(projects);
 }
 
