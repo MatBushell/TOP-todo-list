@@ -38,8 +38,10 @@ button {
     display: flex;
     width: 100%;
     overflow-x: auto;
+    scrollbar-width: none;
     white-space: nowrap;
     margin: 0;
+        gap: 10px;
 
 }
 
@@ -72,6 +74,7 @@ li:hover {
 .nav li {
     flex: 0 0 auto;   
     padding: 0 12px 5px 12px;
+
 }
 
 
