@@ -2,6 +2,7 @@
 
 import { createProject, deleteProject, projects, getStarredTasks } from "./state.js";
 import { Task } from "./model.js";
+import { differenceInDays, differenceInWeeks, differenceInMonths, parseISO } from "date-fns";
 
 // SELECTORS
 const content = document.querySelector(".content");
@@ -27,6 +28,7 @@ const deleteList = document.querySelector(".deleteList");
 const renameList = document.querySelector(".renameList");
 // default project id
 let myTasksId;
+
 
 
 function positionPopover() {
@@ -214,7 +216,7 @@ function paintTasksList(currProject) {// creates dom elements for current projec
 
     const tasks = currProject.getTaskList();
     const cardTasks = document.querySelector(".cardTasks");
-    console.log("cardTasks", cardTasks, cardTasks.isConnected, document.querySelectorAll(".cardTasks").length);
+
     cardTasks.textContent = "";
 
     for (let curTask = 0; curTask < tasks.length; curTask++) {
@@ -237,11 +239,32 @@ function paintTasksList(currProject) {// creates dom elements for current projec
 
         const taskTitle = document.createElement("button");
         taskTitle.classList.add("taskTitle");
-        taskTitle.textContent = `zz ${tasks[curTask].title}`;
+        taskTitle.textContent = `${tasks[curTask].title}`;
 
         const taskDetails = document.createElement("div");
         taskDetails.classList.add("details");
         taskDetails.textContent = tasks[curTask].details
+
+        const taskDueDate = document.createElement("div");
+        taskDueDate.classList.add("dueDate");
+        const selectedDate = tasks[curTask].dueDate
+        const numberOfDays = differenceInDays(parseISO(selectedDate), new Date());
+        const numberOfWeeks = differenceInWeeks(parseISO(selectedDate), new Date());
+        const numberOfMonths = differenceInMonths(parseISO(selectedDate), new Date());
+        let dateValue;
+        let dateText;
+        if (numberOfMonths > 0) {
+            dateValue = numberOfMonths;
+            dateText = dateValue < 2 ? "month" : "months";
+        } else if (numberOfWeeks > 0) {
+            dateValue = numberOfWeeks;
+            dateText = dateValue < 2 ? "week" : "weeks";
+        } else if (numberOfDays > 0) {
+            dateValue = numberOfDays;
+            dateText = dateValue < 2 ? "day" : "days";
+        } 
+        taskDueDate.textContent = `Due in ${dateValue} ${dateText}`;
+        console.log(numberOfMonths);
 
         const star = document.createElement("button");
         star.textContent = "star";
@@ -259,7 +282,7 @@ function paintTasksList(currProject) {// creates dom elements for current projec
 
 
         containerLeft.append(circleButton);
-        containerMiddle.append(taskTitle, taskDetails);
+        containerMiddle.append(taskTitle, taskDetails, taskDueDate);
         
         containerRight.append(star);
         taskContainer.append(containerLeft, containerMiddle, containerRight);
@@ -358,17 +381,11 @@ function handleTaskSave(e) {
     const newTask = new Task(title, details, dueDate, starred);
     const currProject = getCurrentProject();
 
-    console.log(title);
-    // console.log(starred);
     currProject.pushTask(newTask);
-    console.log(projects);
-    const freshList = currProject.getTaskList();
-
 
     addTaskForm.reset();
     addTaskDialog.close();
     paintTasksList(currProject);
-    console.log(freshList);
 
 }
 
