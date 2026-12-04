@@ -2,7 +2,7 @@
 
 import { createProject, deleteProject, projects, getStarredTasks } from "./state.js";
 import { Task } from "./model.js";
-import { differenceInDays, differenceInWeeks, differenceInMonths, parseISO } from "date-fns";
+import { differenceInHours, differenceInDays, differenceInWeeks, differenceInMonths, parseISO } from "date-fns";
 
 // SELECTORS
 const content = document.querySelector(".content");
@@ -248,6 +248,7 @@ function paintTasksList(currProject) {// creates dom elements for current projec
         const taskDueDate = document.createElement("div");
         taskDueDate.classList.add("dueDate");
         const selectedDate = tasks[curTask].dueDate
+        const numberOfHours = differenceInHours(parseISO(selectedDate), new Date());
         const numberOfDays = differenceInDays(parseISO(selectedDate), new Date());
         const numberOfWeeks = differenceInWeeks(parseISO(selectedDate), new Date());
         const numberOfMonths = differenceInMonths(parseISO(selectedDate), new Date());
@@ -262,7 +263,10 @@ function paintTasksList(currProject) {// creates dom elements for current projec
         } else if (numberOfDays > 0) {
             dateValue = numberOfDays;
             dateText = dateValue < 2 ? "day" : "days";
-        } 
+        } else {
+            dateValue = numberOfHours;
+            dateText = dateValue < 2 ? "hour" : "hours";
+        }
         taskDueDate.textContent = `Due in ${dateValue} ${dateText}`;
         console.log(numberOfMonths);
 
